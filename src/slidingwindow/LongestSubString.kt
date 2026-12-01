@@ -1,7 +1,5 @@
 package slidingwindow
 
-import kotlin.math.min
-
 /**
  * https://leetcode.com/problems/longest-substring-without-repeating-characters/
  *Longest Substring Without Repeating Characters
@@ -31,7 +29,6 @@ import kotlin.math.min
  * Output: 3
  * Explanation: The answer is "wke", with the length of 3.
  * Notice that the answer must be a substring, "pwke" is a subsequence and not a substring.*/
-class LongestSubString {
     fun lengthOfLongestSubstring(s: String): Int {
         var maxLen = 0
         var left = 0
@@ -64,4 +61,30 @@ class LongestSubString {
         return maxLen
 
     }
-}
+
+    fun getLongestUniqSubstring(str: String): String {
+        var left = 0
+        var maxLen = 0
+        val map = HashMap<Char, Int>()
+        var startIdx = 0
+
+        for (right in str.indices) {
+            val char = str[right]
+            //println(char)
+            if (map.containsKey(char)) {
+                left = maxOf(left, map[char]!! + 1)
+                //println(left)
+            }
+            map[char] = right
+            val curLeng = right - left + 1
+
+            if (curLeng > maxLen) {
+                maxLen = curLeng
+                startIdx = left
+
+            }
+
+        }
+        return "LongestSubstring  " + str.substring(startIndex = startIdx, startIdx + maxLen) + "  length  " + maxLen
+
+    }
