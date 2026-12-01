@@ -1,5 +1,7 @@
 package slidingwindow
 
+import kotlin.math.min
+
 /**
  * https://leetcode.com/problems/longest-substring-without-repeating-characters/
  *Longest Substring Without Repeating Characters
@@ -44,5 +46,22 @@ class LongestSubString {
             maxLen = maxOf(maxLen, right - left + 1)
         }
         return maxLen
+    }
+
+    fun lengthOfLongestSubstringTwo(s: String): Int{
+        val map= HashMap<Char,Int>()
+        var left=0
+        var maxLen=0
+        for( right in s.indices){
+            val char=s[right]
+            if(map.containsKey(char)){
+                left= maxOf(left,map[char]!!+1)
+            }
+            map[char]=right
+            maxLen=maxOf(maxLen,right-left+1)
+
+        }
+        return maxLen
+
     }
 }

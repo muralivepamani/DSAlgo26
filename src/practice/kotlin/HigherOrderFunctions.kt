@@ -15,3 +15,7 @@ fun add(a: Int, b: Int): Int {
 fun mul(a: Int, b: Int): Int {
     return a * b
 }
+
+fun test(){
+    calculate(10,20,::add)
+}
