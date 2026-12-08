@@ -1,4 +1,4 @@
-package practice.kotlin
+package practice.android.kotlin
 
 fun calculate(
     a: Int, b: Int,

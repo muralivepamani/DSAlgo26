@@ -29,62 +29,63 @@ package slidingwindow
  * Output: 3
  * Explanation: The answer is "wke", with the length of 3.
  * Notice that the answer must be a substring, "pwke" is a subsequence and not a substring.*/
-    fun lengthOfLongestSubstring(s: String): Int {
-        var maxLen = 0
-        var left = 0
-        val set = HashSet<Char>()
-        for (right in s.indices) {
+fun lengthOfLongestSubstring(s: String): Int {
+    var maxLen = 0
+    var left = 0
+    val set = HashSet<Char>()
+    for (right in s.indices) {
+        val char = s[right]
 
-            while (set.contains(s[right])) {
-                set.remove(s[left])
-                left++
-            }
-            set.add(s[right])
-            maxLen = maxOf(maxLen, right - left + 1)
+        while (set.contains(char)) {
+            set.remove(s[left])
+            left++
         }
-        return maxLen
+        set.add(char)
+        maxLen = maxOf(maxLen, right - left + 1)
     }
+    return maxLen
+}
 
-    fun lengthOfLongestSubstringTwo(s: String): Int{
-        val map= HashMap<Char,Int>()
-        var left=0
-        var maxLen=0
-        for( right in s.indices){
-            val char=s[right]
-            if(map.containsKey(char)){
-                left= maxOf(left,map[char]!!+1)
-            }
-            map[char]=right
-            maxLen=maxOf(maxLen,right-left+1)
-
+fun lengthOfLongestSubstringTwo(s: String): Int {
+    val map = HashMap<Char, Int>()
+    var left = 0
+    var maxLen = 0
+    for (right in s.indices) {
+        val char = s[right]
+        if (map.containsKey(char)) {
+            left = maxOf(left, map[char]!! + 1)
         }
-        return maxLen
+        map[char] = right
+        maxLen = maxOf(maxLen, right - left + 1)
 
     }
+    return maxLen
 
-    fun getLongestUniqSubstring(str: String): String {
-        var left = 0
-        var maxLen = 0
-        val map = HashMap<Char, Int>()
-        var startIdx = 0
+}
 
-        for (right in str.indices) {
-            val char = str[right]
-            //println(char)
-            if (map.containsKey(char)) {
-                left = maxOf(left, map[char]!! + 1)
-                //println(left)
-            }
-            map[char] = right
-            val curLeng = right - left + 1
+fun getLongestUniqSubstring(str: String): String {
+    var left = 0
+    var maxLen = 0
+    val map = HashMap<Char, Int>()
+    var startIdx = 0
 
-            if (curLeng > maxLen) {
-                maxLen = curLeng
-                startIdx = left
+    for (right in str.indices) {
+        val char = str[right]
+        //println(char)
+        if (map.containsKey(char)) {
+            left = maxOf(left, map[char]!! + 1)
+            //println(left)
+        }
+        map[char] = right
+        val curLeng = right - left + 1
 
-            }
+        if (curLeng > maxLen) {
+            maxLen = curLeng
+            startIdx = left
 
         }
-        return "LongestSubstring  " + str.substring(startIndex = startIdx, startIdx + maxLen) + "  length  " + maxLen
 
     }
+    return "LongestSubstring  " + str.substring(startIndex = startIdx, startIdx + maxLen) + "  length  " + maxLen
+
+}
