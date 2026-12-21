@@ -12,7 +12,7 @@ class LinkedListCycle {
         var fast = head
 
         // 3. Only fast needs to be checked; if fast doesn't hit null, slow won't either
-        while (fast != null && fast.next != null) {
+        while (fast?.next != null) {
             slow = slow?.next
             fast = fast.next?.next
 

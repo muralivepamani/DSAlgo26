@@ -234,6 +234,33 @@ fun Timer(onTimeout: () -> Unit) {
 
 Without `rememberUpdatedState`, the coroutine could retain an outdated callback captured when it started.
 
+* [**LifecycleEventEffect**]()
+
+import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+
+@Composable
+fun HomeScreen() {
+
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        Log.d("HomeScreen", "Started")
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        Log.d("HomeScreen", "Resumed")
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        Log.d("HomeScreen", "Paused")
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        Log.d("HomeScreen", "Stopped")
+    }
+}
+
 ## 10. Important interview differences
 
 | Comparison | Key difference |
